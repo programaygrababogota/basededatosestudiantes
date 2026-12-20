@@ -1,0 +1,7 @@
+# Archivos de metadatos de macOS
+._*
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
