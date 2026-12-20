@@ -8,4 +8,7 @@ class calificacion:
     pass
 
 class Estudiante: 
-    pass
+    def __init__(self, cedula: int, nombre: str, correoPersonal: str) -> None:
+            self.cedula=cedula
+            self.nombre=nombre
+            self.correoPersonal=correoPersonal
