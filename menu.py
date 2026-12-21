@@ -10,7 +10,7 @@ from excepciones import ErrorSistemaAcademico
 from gestor import GestorAcademico
 from modelos import Asignatura, EstudianteBecado, EstudianteRegular
 
-# Tipos de estudiante disponibles (fábrica simple con un diccionario)
+# Tipos de estudiante disponibles
 TIPOS_ESTUDIANTE = {"1": EstudianteRegular, "2": EstudianteBecado}
 
 
@@ -18,10 +18,10 @@ class Menu:
     """Menú principal de la aplicación por consola."""
 
     def __init__(self, gestor: GestorAcademico) -> None:
-        self._gestor = gestor  # Se recibe desde main.py (inversión de dependencias)
+        self._gestor = gestor
         self._ejecutando = False
 
-        # Diccionario: tecla -> (texto que se muestra, método que se ejecuta)
+        # Diccionario: tecla
         self._opciones = {
             "1": ("Registrar estudiante", self._registrar_estudiante),
             "2": ("Consultar estudiantes", self._consultar_estudiantes),
@@ -33,7 +33,7 @@ class Menu:
             "0": ("Salir", self._salir),
         }
 
-    # ── Ciclo principal ───────────────────────────────────────
+    # Ciclo principal 
     def iniciar(self) -> None:
         """Muestra el menú una y otra vez hasta que el usuario elija salir."""
         self._ejecutando = True
@@ -59,7 +59,7 @@ class Menu:
             if self._ejecutando:
                 self._pausar()
 
-    # ── Utilidades de pantalla ────────────────────────────────
+    #Utilidades de pantalla 
     def _mostrar_opciones(self) -> None:
         self._titulo("SISTEMA DE GESTIÓN DE ESTUDIANTES Y CALIFICACIONES")
         for tecla, (texto, _) in self._opciones.items():
@@ -75,7 +75,7 @@ class Menu:
     def _pausar() -> None:
         input("\nPresione Enter para continuar...")
 
-    # ── Acciones del menú: pedir datos → llamar al gestor → mostrar ──
+    #Acciones del menú
     def _registrar_estudiante(self) -> None:
         self._titulo("Registrar estudiante")
         cedula = input("1. Cédula: ").strip()
