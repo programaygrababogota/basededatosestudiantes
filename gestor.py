@@ -6,10 +6,10 @@ from modelos import Asignatura, Calificacion, Estudiante
 
 class GestorAcademico:
     def __init__(self) -> None:
-        self._estudiantes: dict[str, Estudiante] = {}   # cédula -> estudiante
-        self._asignaturas: dict[str, Asignatura] = {}   # código -> asignatura
+        self._estudiantes: dict[str, Estudiante] = {}
+        self._asignaturas: dict[str, Asignatura] = {}
 
-    # ── Estudiantes ───────────────────────────────────────────
+    #Estudiantes 
     def registrar_estudiante(self, estudiante: Estudiante) -> None:
         if estudiante.cedula in self._estudiantes:
             raise RegistroDuplicado(f"Ya existe un estudiante con cédula {estudiante.cedula}.")
@@ -23,7 +23,7 @@ class GestorAcademico:
     def listar_estudiantes(self) -> list[Estudiante]:
         return list(self._estudiantes.values())
 
-    # ── Asignaturas ───────────────────────────────────────────
+    #Asignaturas 
     def registrar_asignatura(self, asignatura: Asignatura) -> None:
         if asignatura.codigo in self._asignaturas:
             raise RegistroDuplicado(f"Ya existe una asignatura con código {asignatura.codigo}.")
@@ -37,7 +37,7 @@ class GestorAcademico:
     def listar_asignaturas(self) -> list[Asignatura]:
         return list(self._asignaturas.values())
 
-    # ── Calificaciones ────────────────────────────────────────
+    #Calificaciones
     def registrar_calificacion(self, cedula: str, codigo: str, nota: float) -> None:
         estudiante = self.buscar_estudiante(cedula)
         asignatura = self.buscar_asignatura(codigo)
