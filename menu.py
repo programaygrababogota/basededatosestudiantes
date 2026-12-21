@@ -80,7 +80,7 @@ class Menu:
         self._titulo("Registrar estudiante")
         #print("(pendiente de implementar)")
         print("Es momento de agregar un estudiante nuevo al sistema: ")
-        cedula=int(input("1. Ingrese el número de cédula del estudiante: "))
+        cedula=input("1. Ingrese el número de cédula del estudiante: ")
         nombre=input("2. Ingrese el nombre completo del estudiante: ")
         correoPersonal=input("3. Ingrese el correo electrónico personal del estudiante: ")
 
