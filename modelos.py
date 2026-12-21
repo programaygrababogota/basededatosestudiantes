@@ -49,7 +49,6 @@ class Estudiante(ABC):
         return sum(c.nota for c in self.calificaciones) / len(self.calificaciones)
 
     def estado(self) -> str:
-        # Polimorfismo: cada subclase define su propia nota mínima.
         return "Aprobado" if self.promedio() >= self.nota_minima() else "Reprobado"
 
     @abstractmethod
