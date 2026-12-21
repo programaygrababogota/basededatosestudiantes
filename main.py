@@ -7,16 +7,15 @@ Ejecutar con: python main.py
 """
 
 # ── Importaciones ─────────────────────────────────────────────
+from gestor import GestorAcademico
 from menu import Menu
 
 
 # ── Función principal ─────────────────────────────────────────
 def main() -> None:
     """Construye los objetos de la aplicación y arranca el menú."""
-    # 1. Crear los repositorios (dónde se guardan los datos)
-    # 2. Crear los servicios, pasándoles los repositorios
-    # 3. Crear el menú, pasándole los servicios
-    menu = Menu()
+    gestor = GestorAcademico()   # Guarda y administra los datos
+    menu = Menu(gestor)          # El menú recibe el gestor desde afuera
     menu.iniciar()
 
 
