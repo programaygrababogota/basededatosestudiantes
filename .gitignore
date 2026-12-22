@@ -1,6 +1,13 @@
 # Archivos de metadatos de macOS
 ._*
 .DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
 
 # Python
 __pycache__/
