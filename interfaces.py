@@ -1,7 +1,7 @@
 """
 Interfaces del sistema.
 
-[Tema 2.1 · Diferencias entre interfaces y clases abstractas]
+[Tema 2.1 · Interfaz vs clase abstracta]
 - Clase abstracta (abc.ABC): puede tener código compartido y obliga a las hijas
   a implementar ciertos métodos. Se hereda de forma explícita.
   Ejemplo: Estudiante en modelos.py.
@@ -23,7 +23,7 @@ T = TypeVar("T")
 class Repositorio(Protocol[T]):
     """
     [Tema 2.2 · Diseño orientado a interfaces] Contrato para guardar entidades.
-    [Tema 3.3 · Colecciones genéricas] T puede ser Estudiante, Asignatura, etc.
+    [Tema 3.3 · Colección genérica] T puede ser Estudiante, Asignatura, etc.
     """
 
     def agregar(self, clave: str, elemento: T) -> None: ...
@@ -36,7 +36,7 @@ class Repositorio(Protocol[T]):
 
 
 class Observador(Protocol):
-    """[Tema 4.4 · Observer] Cualquier objeto que quiera enterarse de los eventos."""
+    """[Tema 4.4 · Observer] Interfaz del observador: cualquier objeto que quiera enterarse de los eventos."""
 
     def actualizar(self, evento: str, detalle: str) -> None: ...
 

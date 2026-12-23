@@ -1,7 +1,7 @@
 """
 Excepciones propias del sistema académico.
 
-[Tema 1.2 · Excepciones en entornos orientados a objetos]
+[Tema 1.2 · Manejo de excepciones en POO]
 Las excepciones también son clases: forman una jerarquía con herencia.
 El menú captura solo ErrorSistemaAcademico y con eso atrapa todas las hijas.
 """

@@ -20,7 +20,7 @@ def main() -> None:
     config = Configuracion()  # [Tema 4.2 · Singleton]
 
     # [Tema 2.2 · Dependencia inversa] Aquí se eligen las implementaciones concretas
-    # [Tema 3.3 · Colecciones genéricas] El mismo repositorio, con dos tipos distintos
+    # [Tema 3.3 · Colección genérica] El mismo repositorio, con dos tipos distintos
     gestor = GestorAcademico(
         RepositorioMemoria[Estudiante](),
         RepositorioMemoria[Asignatura](),

@@ -1,12 +1,12 @@
 """
-[Tema 4.1 · Introducción a patrones de diseño]
+[Tema 4.1 · Patrones de diseño: propósito y clasificación]
 Un patrón de diseño es una solución probada a un problema que se repite.
 Según el libro de la "Banda de los Cuatro" (Gamma et al., 1994) se clasifican en:
 - Creacionales: cómo se crean los objetos (este archivo y configuracion.py).
 - Estructurales: cómo se combinan los objetos (estructurales.py).
 - De comportamiento: cómo se comunican los objetos (comportamiento.py).
 
-[Tema 4.2 · Patrones creacionales] Factory y Builder (Singleton está en configuracion.py).
+[Tema 4.2 · Patrones creacionales: Factory y Builder] (Singleton está en configuracion.py).
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ from modelos import Estudiante, EstudianteBecado, EstudianteRegular
 
 class FabricaEstudiantes:
     """
-    Factory: crea el tipo de estudiante correcto a partir de una opción.
+    [Tema 4.2 · Factory] Crea el tipo de estudiante correcto a partir de una opción.
 
-    [Tema 1.1 · Bajo acoplamiento] El menú ya no conoce las subclases de
+    [Tema 1.1 · Acoplamiento] El menú ya no conoce las subclases de
     Estudiante; si se agrega un tipo nuevo, solo cambia esta clase.
     """
 
@@ -37,9 +37,9 @@ class FabricaEstudiantes:
 
 class ReporteEstudianteBuilder:
     """
-    Builder: arma el reporte de un estudiante paso a paso; cada método agrega
+    [Tema 4.2 · Builder] Arma el reporte de un estudiante paso a paso; cada método agrega
     una parte y devuelve self para poder encadenar las llamadas.
-    El resultado es un árbol Composite (ver estructurales.py).
+    El resultado es un árbol [Tema 4.3 · Composite] (ver estructurales.py).
     """
 
     def __init__(self, estudiante: Estudiante) -> None:

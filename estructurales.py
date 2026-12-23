@@ -1,5 +1,5 @@
 """
-[Tema 4.3 · Patrones estructurales] Definen cómo se combinan clases y objetos
+[Tema 4.3 · Patrones estructurales: Adapter, Composite y Decorator] Definen cómo se combinan clases y objetos
 para formar estructuras más grandes.
 
 - Adapter: convierte una nota en porcentaje (0-100) a la escala del sistema (0-5).
@@ -13,16 +13,16 @@ from abc import ABC, abstractmethod
 from functools import wraps
 
 
-# ── Adapter ───────────────────────────────────────────────────
+# ── [Tema 4.3 · Adapter] ──────────────────────────────────────
 class NotaEscala100:
-    """Formato "externo": nota en porcentaje, incompatible con el sistema."""
+    """[Tema 4.3 · Adapter] Clase adaptada: formato "externo": nota en porcentaje, incompatible con el sistema."""
 
     def __init__(self, porcentaje: float) -> None:
         self.porcentaje = porcentaje
 
 
 class AdaptadorEscala5:
-    """Envuelve una NotaEscala100 y la entrega en la escala que el sistema entiende."""
+    """[Tema 4.3 · Adapter] Adaptador: envuelve una NotaEscala100 y la entrega en la escala que el sistema entiende."""
 
     def __init__(self, nota: NotaEscala100) -> None:
         self._nota = nota
@@ -31,16 +31,16 @@ class AdaptadorEscala5:
         return round(self._nota.porcentaje * 5 / 100, 2)
 
 
-# ── Composite ─────────────────────────────────────────────────
+# ── [Tema 4.3 · Composite] ────────────────────────────────────
 class ElementoReporte(ABC):
-    """Componente: hojas y secciones comparten la misma operación mostrar()."""
+    """[Tema 4.3 · Composite] Componente: hojas y secciones comparten la misma operación mostrar()."""
 
     @abstractmethod
     def mostrar(self, nivel: int = 0) -> str: ...
 
 
 class LineaReporte(ElementoReporte):
-    """Hoja: una línea de texto."""
+    """[Tema 4.3 · Composite] Hoja: una línea de texto."""
 
     def __init__(self, texto: str) -> None:
         self._texto = texto
@@ -50,7 +50,7 @@ class LineaReporte(ElementoReporte):
 
 
 class SeccionReporte(ElementoReporte):
-    """Compuesto: contiene líneas u otras secciones."""
+    """[Tema 4.3 · Composite] Compuesto: contiene líneas u otras secciones."""
 
     def __init__(self, titulo: str) -> None:
         self._titulo = titulo
@@ -65,13 +65,13 @@ class SeccionReporte(ElementoReporte):
         return "\n".join(lineas)
 
 
-# ── Decorator ─────────────────────────────────────────────────
+# ── [Tema 4.3 · Decorator] ────────────────────────────────────
 def con_titulo(texto: str):
     """
-    Envuelve un método e imprime un título antes de ejecutarlo.
+    [Tema 4.3 · Decorator] Envuelve un método e imprime un título antes de ejecutarlo.
 
     [Tema 1.1 · Reutilización] Antes cada acción del menú repetía su título.
-    [Tema 2.4 · Uso en frameworks] Es el mismo mecanismo de @app.route en Flask
+    [Tema 2.4 · Frameworks: decoradores] Es el mismo mecanismo de @app.route en Flask
     o @app.get en FastAPI.
     """
 

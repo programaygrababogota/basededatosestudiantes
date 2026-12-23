@@ -58,7 +58,7 @@ class Menu:
                 continue
 
             _, metodo = accion
-            # [Tema 1.2 · Excepciones en POO] Un solo except atrapa toda la jerarquía
+            # [Tema 1.2 · Manejo de excepciones] Un solo except atrapa toda la jerarquía
             try:
                 metodo()
             except ErrorSistemaAcademico as error:
@@ -81,7 +81,7 @@ class Menu:
 
     @staticmethod
     def _leer_numero(mensaje: str, convertir=float):
-        # [Tema 1.2 · Excepciones en POO] Se captura ValueError y se vuelve a pedir
+        # [Tema 1.2 · Manejo de excepciones] Se captura ValueError y se vuelve a pedir
         while True:
             try:
                 return convertir(input(mensaje).strip())

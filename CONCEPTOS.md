@@ -6,6 +6,12 @@ Cada concepto está marcado en el código con una etiqueta `[Tema X.Y]`. Para en
 grep -n "Tema" *.py
 ```
 
+Cada etiqueta nombra el concepto puntual, por ejemplo `[Tema 4.4 · Observer]`, `[Tema 4.2 · Builder]` o `[Tema 3.1 · Pila]`. Para ver solo uno:
+
+```bash
+grep -n "Observer" *.py
+```
+
 ## 1. Principios avanzados de POO
 
 | Subtema | Dónde | Cómo se aplica |

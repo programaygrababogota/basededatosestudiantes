@@ -12,7 +12,7 @@ class GestorAcademico:
     [Tema 2.2 · Dependencia inversa] Recibe los repositorios desde afuera y
     depende de la interfaz Repositorio, no de un dict concreto. Se podrían
     cambiar por una base de datos sin tocar esta clase.
-    [Tema 4.4 · Observer] Es el "sujeto": avisa a sus observadores de cada cambio.
+    [Tema 4.4 · Observer] Sujeto observado: avisa a sus observadores de cada cambio.
     """
 
     def __init__(
@@ -27,7 +27,7 @@ class GestorAcademico:
         # en entrar es el primero en salir (LIFO) con append() y pop().
         self._pila_deshacer: list[tuple[str, str]] = []
 
-    # Observer
+    # [Tema 4.4 · Observer] Suscripción y notificación
     def suscribir(self, observador: Observador) -> None:
         self._observadores.append(observador)
 
@@ -84,13 +84,13 @@ class GestorAcademico:
         estudiante = self.buscar_estudiante(cedula)
         asignatura = self.buscar_asignatura(codigo)
         estudiante.agregar_calificacion(Calificacion(asignatura, nota))
-        self._pila_deshacer.append((cedula, codigo))
+        self._pila_deshacer.append((cedula, codigo))  # [Tema 3.1 · Pila] entra arriba
         self._notificar("Calificación registrada", f"{estudiante.nombre} - {asignatura.nombre}: {nota}")
 
     def deshacer_ultima_calificacion(self) -> str:
         if not self._pila_deshacer:
             raise NoEncontrado("No hay calificaciones para deshacer.")
-        cedula, codigo = self._pila_deshacer.pop()
+        cedula, codigo = self._pila_deshacer.pop()  # [Tema 3.1 · Pila] sale el último
         estudiante = self.buscar_estudiante(cedula)
         estudiante.quitar_calificacion(codigo)
         detalle = f"{estudiante.nombre} - {codigo}"

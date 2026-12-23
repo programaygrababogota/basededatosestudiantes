@@ -1,10 +1,10 @@
 """
 Almacenamiento en memoria.
 
-[Tema 3.2 · Mapas (Map/HashMap)] El dict de Python es una tabla hash: buscar,
+[Tema 3.2 · Mapa (HashMap)] El dict de Python es una tabla hash: buscar,
 insertar y verificar si una clave existe toma tiempo constante en promedio.
 
-[Tema 3.4 · Estructuras tradicionales vs colecciones modernas]
+[Tema 3.4 · Tradicional vs moderna: list vs dict]
 Con una lista tradicional, buscar un estudiante por cédula obliga a recorrerla
 completa (O(n)). Con el dict se accede directo por la clave (O(1)).
 """
@@ -18,10 +18,10 @@ T = TypeVar("T")
 
 class RepositorioMemoria(Generic[T]):
     """
-    [Tema 3.3 · Colecciones genéricas] RepositorioMemoria[Estudiante] o
+    [Tema 3.3 · Colección genérica] RepositorioMemoria[Estudiante] o
     RepositorioMemoria[Asignatura]: la misma clase para cualquier tipo.
     [Tema 1.1 · Reutilización] Se escribió una vez y se usa para las dos entidades.
-    [Tema 2.2 · Interfaces] Cumple el Protocol Repositorio sin heredar de él.
+    [Tema 2.2 · Diseño orientado a interfaces] Cumple el Protocol Repositorio sin heredar de él.
     """
 
     def __init__(self) -> None:
@@ -39,7 +39,7 @@ class RepositorioMemoria(Generic[T]):
     def listar(self) -> list[T]:
         return list(self._datos.values())
 
-    # [Tema 2.4 · Uso en frameworks] Implementa los protocolos del lenguaje
+    # [Tema 2.4 · Frameworks: protocolos Sized e Iterable] Implementa los protocolos del lenguaje
     # (Sized e Iterable de collections.abc), como hacen las colecciones de
     # Django o SQLAlchemy: así funciona con len() y con for.
     def __len__(self) -> int:
