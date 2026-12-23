@@ -1,48 +1,98 @@
-"""Administra los datos del sistema usando diccionarios y listas."""
+"""Administra los datos del sistema."""
+
+from __future__ import annotations
 
 from excepciones import NoEncontrado, RegistroDuplicado
+from interfaces import Observador, Repositorio
 from modelos import Asignatura, Calificacion, Estudiante
 
 
 class GestorAcademico:
-    def __init__(self) -> None:
-        self._estudiantes: dict[str, Estudiante] = {}
-        self._asignaturas: dict[str, Asignatura] = {}
+    """
+    [Tema 2.2 · Dependencia inversa] Recibe los repositorios desde afuera y
+    depende de la interfaz Repositorio, no de un dict concreto. Se podrían
+    cambiar por una base de datos sin tocar esta clase.
+    [Tema 4.4 · Observer] Es el "sujeto": avisa a sus observadores de cada cambio.
+    """
 
-    #Estudiantes 
+    def __init__(
+        self,
+        estudiantes: Repositorio[Estudiante],
+        asignaturas: Repositorio[Asignatura],
+    ) -> None:
+        self._estudiantes = estudiantes
+        self._asignaturas = asignaturas
+        self._observadores: list[Observador] = []
+        # [Tema 3.1 · Pila] Registro de calificaciones para deshacer: el último
+        # en entrar es el primero en salir (LIFO) con append() y pop().
+        self._pila_deshacer: list[tuple[str, str]] = []
+
+    # Observer
+    def suscribir(self, observador: Observador) -> None:
+        self._observadores.append(observador)
+
+    def _notificar(self, evento: str, detalle: str) -> None:
+        for observador in self._observadores:
+            observador.actualizar(evento, detalle)
+
+    # [Tema 1.1 · Reutilización] Estos dos métodos sirven para cualquier repositorio.
+    def _registrar(self, repositorio: Repositorio, clave: str, elemento, error: str) -> None:
+        if repositorio.contiene(clave):
+            raise RegistroDuplicado(error)
+        repositorio.agregar(clave, elemento)
+
+    def _buscar(self, repositorio: Repositorio, clave: str, error: str):
+        elemento = repositorio.obtener(clave)
+        if elemento is None:
+            raise NoEncontrado(error)
+        return elemento
+
+    # Estudiantes
     def registrar_estudiante(self, estudiante: Estudiante) -> None:
-        if estudiante.cedula in self._estudiantes:
-            raise RegistroDuplicado(f"Ya existe un estudiante con cédula {estudiante.cedula}.")
-        self._estudiantes[estudiante.cedula] = estudiante
+        self._registrar(
+            self._estudiantes, estudiante.cedula, estudiante,
+            f"Ya existe un estudiante con cédula {estudiante.cedula}.",
+        )
+        self._notificar("Estudiante registrado", estudiante.nombre)
 
     def buscar_estudiante(self, cedula: str) -> Estudiante:
-        if cedula not in self._estudiantes:
-            raise NoEncontrado(f"No existe un estudiante con cédula {cedula}.")
-        return self._estudiantes[cedula]
+        return self._buscar(
+            self._estudiantes, cedula, f"No existe un estudiante con cédula {cedula}."
+        )
 
     def listar_estudiantes(self) -> list[Estudiante]:
-        return list(self._estudiantes.values())
+        return self._estudiantes.listar()
 
-    #Asignaturas 
+    # Asignaturas
     def registrar_asignatura(self, asignatura: Asignatura) -> None:
-        if asignatura.codigo in self._asignaturas:
-            raise RegistroDuplicado(f"Ya existe una asignatura con código {asignatura.codigo}.")
-        self._asignaturas[asignatura.codigo] = asignatura
+        self._registrar(
+            self._asignaturas, asignatura.codigo, asignatura,
+            f"Ya existe una asignatura con código {asignatura.codigo}.",
+        )
+        self._notificar("Asignatura registrada", asignatura.nombre)
 
     def buscar_asignatura(self, codigo: str) -> Asignatura:
-        if codigo not in self._asignaturas:
-            raise NoEncontrado(f"No existe una asignatura con código {codigo}.")
-        return self._asignaturas[codigo]
+        return self._buscar(
+            self._asignaturas, codigo, f"No existe una asignatura con código {codigo}."
+        )
 
     def listar_asignaturas(self) -> list[Asignatura]:
-        return list(self._asignaturas.values())
+        return self._asignaturas.listar()
 
-    #Calificaciones
+    # Calificaciones
     def registrar_calificacion(self, cedula: str, codigo: str, nota: float) -> None:
         estudiante = self.buscar_estudiante(cedula)
         asignatura = self.buscar_asignatura(codigo)
-        if any(c.asignatura.codigo == codigo for c in estudiante.calificaciones):
-            raise RegistroDuplicado(
-                f"{estudiante.nombre} ya tiene nota en {asignatura.nombre}."
-            )
         estudiante.agregar_calificacion(Calificacion(asignatura, nota))
+        self._pila_deshacer.append((cedula, codigo))
+        self._notificar("Calificación registrada", f"{estudiante.nombre} - {asignatura.nombre}: {nota}")
+
+    def deshacer_ultima_calificacion(self) -> str:
+        if not self._pila_deshacer:
+            raise NoEncontrado("No hay calificaciones para deshacer.")
+        cedula, codigo = self._pila_deshacer.pop()
+        estudiante = self.buscar_estudiante(cedula)
+        estudiante.quitar_calificacion(codigo)
+        detalle = f"{estudiante.nombre} - {codigo}"
+        self._notificar("Calificación deshecha", detalle)
+        return detalle

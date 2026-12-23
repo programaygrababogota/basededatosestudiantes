@@ -1,4 +1,10 @@
-"""Excepciones propias del sistema académico."""
+"""
+Excepciones propias del sistema académico.
+
+[Tema 1.2 · Excepciones en entornos orientados a objetos]
+Las excepciones también son clases: forman una jerarquía con herencia.
+El menú captura solo ErrorSistemaAcademico y con eso atrapa todas las hijas.
+"""
 
 
 class ErrorSistemaAcademico(Exception):
@@ -15,3 +21,7 @@ class NotaFueraDeRango(ErrorSistemaAcademico):
 
 class NoEncontrado(ErrorSistemaAcademico):
     """Se consulta un estudiante o asignatura que no existe."""
+
+
+class DatoInvalido(ErrorSistemaAcademico):
+    """Se elige una opción que no existe (por ejemplo, un tipo de estudiante)."""

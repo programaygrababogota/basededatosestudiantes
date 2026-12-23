@@ -1,11 +1,13 @@
 """Clases del dominio: asignaturas, calificaciones y estudiantes."""
 
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 
-from excepciones import NotaFueraDeRango
-
-NOTA_MINIMA = 0.0
-NOTA_MAXIMA = 5.0
+from comportamiento import ESTRATEGIAS_PROMEDIO
+from configuracion import Configuracion
+from excepciones import NotaFueraDeRango, RegistroDuplicado
+from interfaces import EstrategiaPromedio
 
 
 class Asignatura:
@@ -20,9 +22,10 @@ class Asignatura:
 
 class Calificacion:
     def __init__(self, asignatura: Asignatura, nota: float) -> None:
-        if not NOTA_MINIMA <= nota <= NOTA_MAXIMA:
+        config = Configuracion()  # [Tema 4.2 · Singleton] siempre la misma instancia
+        if not config.nota_minima <= nota <= config.nota_maxima:
             raise NotaFueraDeRango(
-                f"La nota {nota} debe estar entre {NOTA_MINIMA} y {NOTA_MAXIMA}."
+                f"La nota {nota} debe estar entre {config.nota_minima} y {config.nota_maxima}."
             )
         self.asignatura = asignatura
         self.nota = nota
@@ -32,21 +35,41 @@ class Calificacion:
 
 
 class Estudiante(ABC):
-    """Clase abstracta: define lo común a todos los estudiantes."""
+    """
+    [Tema 2.1 · Clase abstracta] Comparte código (promedio, estado) y obliga a
+    las hijas a definir nota_minima() y tipo(). Ver la diferencia con las
+    interfaces en interfaces.py.
+    """
 
     def __init__(self, cedula: str, nombre: str, correo_personal: str) -> None:
         self.cedula = cedula
         self.nombre = nombre
         self.correo_personal = correo_personal
+        # [Tema 3.1 · Lista] Conserva las calificaciones en orden de registro
         self.calificaciones: list[Calificacion] = []
+        # [Tema 3.1 · Conjunto] Códigos ya calificados: verifica duplicados en O(1)
+        self._codigos_calificados: set[str] = set()
 
     def agregar_calificacion(self, calificacion: Calificacion) -> None:
+        # [Tema 1.1 · Cohesión] El estudiante valida sus propias calificaciones
+        # (antes lo hacía el gestor).
+        codigo = calificacion.asignatura.codigo
+        if codigo in self._codigos_calificados:
+            raise RegistroDuplicado(
+                f"{self.nombre} ya tiene nota en {calificacion.asignatura.nombre}."
+            )
         self.calificaciones.append(calificacion)
+        self._codigos_calificados.add(codigo)
 
-    def promedio(self) -> float:
-        if not self.calificaciones:
-            return 0.0
-        return sum(c.nota for c in self.calificaciones) / len(self.calificaciones)
+    def quitar_calificacion(self, codigo: str) -> None:
+        self.calificaciones = [c for c in self.calificaciones if c.asignatura.codigo != codigo]
+        self._codigos_calificados.discard(codigo)
+
+    def promedio(self, estrategia: EstrategiaPromedio | None = None) -> float:
+        # [Tema 4.4 · Strategy] El cálculo se delega a una estrategia intercambiable.
+        if estrategia is None:
+            estrategia = ESTRATEGIAS_PROMEDIO[Configuracion().estrategia_promedio]
+        return estrategia(self.calificaciones)
 
     def estado(self) -> str:
         return "Aprobado" if self.promedio() >= self.nota_minima() else "Reprobado"
